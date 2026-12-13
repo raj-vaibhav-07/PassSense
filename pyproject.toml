@@ -1,0 +1,73 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "passsense-fl"
+version = "0.1.0"
+description = "Centralized and federated character-level LSTM baselines for password guessability research"
+requires-python = ">=3.11"
+dependencies = [
+  "numpy>=1.26,<3",
+  "torch>=2.3,<3",
+  "flwr[simulation]>=1.40,<2",
+  "zxcvbn>=4.4,<5",
+  "fastapi>=0.115,<1",
+  "uvicorn>=0.30,<1",
+  "streamlit>=1.40,<2",
+  "matplotlib>=3.8,<4",
+]
+
+[project.scripts]
+passsense-central = "passsense_fl.central:main"
+passsense-zxcvbn = "passsense_fl.zxcvbn_baseline:main"
+passsense-prepare = "passsense_fl.prepare_data:main"
+passsense-federated-local = "passsense_fl.federated_local:main"
+passsense-api = "passsense_fl.api:main"
+passsense-compare = "passsense_fl.compare:main"
+
+[tool.setuptools.packages.find]
+include = ["passsense_fl*"]
+
+[tool.flwr.app]
+publisher = "passsense-project-team"
+
+[tool.flwr.app.components]
+serverapp = "passsense_fl.server_app:app"
+clientapp = "passsense_fl.client_app:app"
+
+[tool.flwr.app.config]
+num-server-rounds = 10
+local-epochs = 1
+batch-size = 256
+learning-rate = 0.001
+embedding-dim = 64
+hidden-dim = 256
+num-layers = 2
+dropout = 0.2
+seed = 42
+data-root = "private_data"
+client-use-gpu = false
+server-use-gpu = false
+
+
+#######################################################################
+# CONFIGURATION MIGRATION NOTICE:
+#
+# What was previously called "federation config" for SuperLink
+# connections in pyproject.toml has been renamed and moved.
+#
+# These settings are now **SuperLink connection configuration**
+# and are defined in the Flower configuration file.
+#
+# The entries below are commented out intentionally and are kept
+# only as a migration reference.
+#
+# Docs: https://flower.ai/docs/framework/ref-flower-configuration.html
+#######################################################################
+
+# [tool.flwr.federations]
+# default = "local-simulation"
+
+# [tool.flwr.federations.local-simulation]
+# options.num-supernodes = 5

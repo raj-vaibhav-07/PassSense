@@ -1,0 +1,19 @@
+# Never commit password corpora, client partitions, checkpoints, or experiment outputs.
+/private_data*/
+/artifacts*/
+/models/
+/exports/
+*.txt
+!README.txt
+*.pt
+*.pth
+*.safetensors
+*.npz
+*.onnx
+__pycache__/
+.pytest_cache/
+.venv/
+.env
+.flwr/
+ray_results/
+passsense_fl.egg-info/
